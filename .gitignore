@@ -5,6 +5,7 @@
 
 /re/
 /reference/
+/tools/
 *.gpr
 *.rep/
 

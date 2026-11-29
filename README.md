@@ -1,4 +1,9 @@
 # Toy Story 2 Splitscreen
+<sub>Andy's House</sub>
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/84711f33-ee4e-485e-ac04-bcdc51471f35" />
+<sub>Al's Penthouse</sub>
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/893a1fcb-a185-4e35-bdf3-a4d0d40f934d" />
+
 
 A mod that adds splitscreen multiplayer to the PC version of
 Toy Story 2: Buzz Lightyear to the Rescue.
@@ -20,7 +25,7 @@ Direct3D renderer. The mod turns itself off on any other version.
    - Recommended: [ToyStory2Fix](https://github.com/RibShark/ToyStory2Fix),
      whose `dsound.dll` loads `.asi` files from the game's
      `scripts` folder.
-2. Download [ToyStory2Splitscreen]().
+2. Download [ToyStory2Splitscreen](https://github.com/SplitDesk/Toy-Story-2-Splitscreen/releases).
 3. Extract `ToyStory2Splitscreen.asi`, `ToyStory2Splitscreen.ini` and
    `SDL3.dll` together into the folder your ASI loader reads.
 

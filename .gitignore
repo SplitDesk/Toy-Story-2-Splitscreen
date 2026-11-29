@@ -1,0 +1,17 @@
+/bin/
+/obj/
+.vs/
+*.user
+
+/re/
+/reference/
+*.gpr
+*.rep/
+
+*.exe
+*.asi
+*.dll
+*.sav
+*.pdb
+
+!/lib/SDL3/lib/x86/SDL3.dll

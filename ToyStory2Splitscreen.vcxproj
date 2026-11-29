@@ -1,0 +1,225 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{8E49E2A7-4D62-4C19-9A88-7F2B44110001}</ProjectGuid>
+    <RootNamespace>ToyStory2Splitscreen</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <TargetName>ToyStory2Splitscreen</TargetName>
+    <TargetExt>.asi</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <TargetName>ToyStory2Splitscreen</TargetName>
+    <TargetExt>.asi</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)lib\SDL3\include;$(ProjectDir)lib\Detours\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>detours.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)lib\Detours\lib.X86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <PostBuildEvent>
+      <Command>copy /Y "$(ProjectDir)lib\SDL3\lib\x86\SDL3.dll" "$(OutDir)" &gt;nul
+if exist "$(ProjectDir)assets\" xcopy /E /I /Y /Q "$(ProjectDir)assets" "$(OutDir)assets\" &gt;nul
+if defined TS2_GAME_DIR copy /Y "$(TargetPath)" "%TS2_GAME_DIR%\" &amp;&amp; copy /Y "$(OutDir)SDL3.dll" "%TS2_GAME_DIR%\"
+if defined TS2_GAME_DIR if exist "$(OutDir)assets\" xcopy /E /I /Y /Q "$(OutDir)assets" "%TS2_GAME_DIR%\assets\" &gt;nul</Command>
+      <Message>Copying SDL3.dll and assets next to the mod (and all of them to %TS2_GAME_DIR% when it is set)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)lib\SDL3\include;$(ProjectDir)lib\Detours\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <AdditionalDependencies>detours.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(ProjectDir)lib\Detours\lib.X86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <PostBuildEvent>
+      <Command>copy /Y "$(ProjectDir)lib\SDL3\lib\x86\SDL3.dll" "$(OutDir)" &gt;nul
+if exist "$(ProjectDir)assets\" xcopy /E /I /Y /Q "$(ProjectDir)assets" "$(OutDir)assets\" &gt;nul
+if defined TS2_GAME_DIR copy /Y "$(TargetPath)" "%TS2_GAME_DIR%\" &amp;&amp; copy /Y "$(OutDir)SDL3.dll" "%TS2_GAME_DIR%\"
+if defined TS2_GAME_DIR if exist "$(OutDir)assets\" xcopy /E /I /Y /Q "$(OutDir)assets" "%TS2_GAME_DIR%\assets\" &gt;nul</Command>
+      <Message>Copying SDL3.dll and assets next to the mod (and all of them to %TS2_GAME_DIR% when it is set)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\common\config.cpp" />
+    <ClCompile Include="src\common\ini_file.cpp" />
+    <ClCompile Include="src\common\log.cpp" />
+    <ClCompile Include="src\core\join_slots.cpp" />
+    <ClCompile Include="src\core\pad_layout.cpp" />
+    <ClCompile Include="src\core\pad_mapping.cpp" />
+    <ClCompile Include="src\core\split_layout.cpp" />
+    <ClCompile Include="src\core\view_window.cpp" />
+    <ClCompile Include="src\game\game_version.cpp" />
+    <ClCompile Include="src\hook\hook.cpp" />
+    <ClCompile Include="src\input\gamepads.cpp" />
+    <ClCompile Include="src\mod\collision_watch.cpp" />
+    <ClCompile Include="src\mod\crash_log.cpp" />
+    <ClCompile Include="src\mod\creature_watch.cpp" />
+    <ClCompile Include="src\mod\dllmain.cpp" />
+    <ClCompile Include="src\mod\game_log.cpp" />
+    <ClCompile Include="src\mod\input.cpp" />
+    <ClCompile Include="src\mod\levels\boss.cpp" />
+    <ClCompile Include="src\mod\levels\boss1.cpp" />
+    <ClCompile Include="src\mod\levels\boss2.cpp" />
+    <ClCompile Include="src\mod\levels\boss3.cpp" />
+    <ClCompile Include="src\mod\levels\boss4.cpp" />
+    <ClCompile Include="src\mod\levels\boss5.cpp" />
+    <ClCompile Include="src\mod\levels\level1.cpp" />
+    <ClCompile Include="src\mod\levels\level10.cpp" />
+    <ClCompile Include="src\mod\levels\level11.cpp" />
+    <ClCompile Include="src\mod\levels\level13.cpp" />
+    <ClCompile Include="src\mod\levels\level14.cpp" />
+    <ClCompile Include="src\mod\levels\level2.cpp" />
+    <ClCompile Include="src\mod\levels\level4.cpp" />
+    <ClCompile Include="src\mod\levels\level5.cpp" />
+    <ClCompile Include="src\mod\levels\level7.cpp" />
+    <ClCompile Include="src\mod\levels\level8.cpp" />
+    <ClCompile Include="src\mod\low_memory.cpp" />
+    <ClCompile Include="src\mod\players\context.cpp" />
+    <ClCompile Include="src\mod\players\fade.cpp" />
+    <ClCompile Include="src\mod\players\frame.cpp" />
+    <ClCompile Include="src\mod\players\hud.cpp" />
+    <ClCompile Include="src\mod\players\lives.cpp" />
+    <ClCompile Include="src\mod\players\particles.cpp" />
+    <ClCompile Include="src\mod\players\pause.cpp" />
+    <ClCompile Include="src\mod\players\players.cpp" />
+    <ClCompile Include="src\mod\players\rain.cpp" />
+    <ClCompile Include="src\mod\players\script.cpp" />
+    <ClCompile Include="src\mod\players\sound.cpp" />
+    <ClCompile Include="src\mod\players\views.cpp" />
+    <ClCompile Include="src\mod\players\world.cpp" />
+    <ClCompile Include="src\mod\splitscreen.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\common\config.hpp" />
+    <ClInclude Include="src\common\ini_file.hpp" />
+    <ClInclude Include="src\common\log.hpp" />
+    <ClInclude Include="src\common\version.hpp" />
+    <ClInclude Include="src\core\join_slots.hpp" />
+    <ClInclude Include="src\core\limits.hpp" />
+    <ClInclude Include="src\core\pad_layout.hpp" />
+    <ClInclude Include="src\core\pad_mapping.hpp" />
+    <ClInclude Include="src\core\split_layout.hpp" />
+    <ClInclude Include="src\core\view_window.hpp" />
+    <ClInclude Include="src\game\addresses.hpp" />
+    <ClInclude Include="src\game\addresses\camera.hpp" />
+    <ClInclude Include="src\game\addresses\events.hpp" />
+    <ClInclude Include="src\game\addresses\functions.hpp" />
+    <ClInclude Include="src\game\addresses\general.hpp" />
+    <ClInclude Include="src\game\addresses\input.hpp" />
+    <ClInclude Include="src\game\addresses\level_state.hpp" />
+    <ClInclude Include="src\game\addresses\pause.hpp" />
+    <ClInclude Include="src\game\addresses\player.hpp" />
+    <ClInclude Include="src\game\addresses\render.hpp" />
+    <ClInclude Include="src\game\addresses\world.hpp" />
+    <ClInclude Include="src\game\engine.hpp" />
+    <ClInclude Include="src\game\game_version.hpp" />
+    <ClInclude Include="src\game\levels\boss1.hpp" />
+    <ClInclude Include="src\game\levels\boss2.hpp" />
+    <ClInclude Include="src\game\levels\boss3.hpp" />
+    <ClInclude Include="src\game\levels\boss4.hpp" />
+    <ClInclude Include="src\game\levels\boss5.hpp" />
+    <ClInclude Include="src\game\levels\level1.hpp" />
+    <ClInclude Include="src\game\levels\level10.hpp" />
+    <ClInclude Include="src\game\levels\level11.hpp" />
+    <ClInclude Include="src\game\levels\level13.hpp" />
+    <ClInclude Include="src\game\levels\level14.hpp" />
+    <ClInclude Include="src\game\levels\level2.hpp" />
+    <ClInclude Include="src\game\levels\level4.hpp" />
+    <ClInclude Include="src\game\levels\level5.hpp" />
+    <ClInclude Include="src\game\levels\level7.hpp" />
+    <ClInclude Include="src\game\levels\level8.hpp" />
+    <ClInclude Include="src\hook\hook.hpp" />
+    <ClInclude Include="src\input\gamepads.hpp" />
+    <ClInclude Include="src\mod\collision_watch.hpp" />
+    <ClInclude Include="src\mod\crash_log.hpp" />
+    <ClInclude Include="src\mod\creature_watch.hpp" />
+    <ClInclude Include="src\mod\game_log.hpp" />
+    <ClInclude Include="src\mod\input.hpp" />
+    <ClInclude Include="src\mod\levels\boss.hpp" />
+    <ClInclude Include="src\mod\levels\levels.hpp" />
+    <ClInclude Include="src\mod\low_memory.hpp" />
+    <ClInclude Include="src\mod\players.hpp" />
+    <ClInclude Include="src\mod\players\shared.hpp" />
+    <ClInclude Include="src\mod\splitscreen.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\mod\version.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="config\ToyStory2Splitscreen.ini" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

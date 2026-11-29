@@ -1,0 +1,325 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src" />
+    <Filter Include="src\common" />
+    <Filter Include="src\core" />
+    <Filter Include="src\game" />
+    <Filter Include="src\game\addresses" />
+    <Filter Include="src\game\levels" />
+    <Filter Include="src\hook" />
+    <Filter Include="src\input" />
+    <Filter Include="src\mod" />
+    <Filter Include="src\mod\levels" />
+    <Filter Include="src\mod\players" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\common\config.cpp">
+      <Filter>src\common</Filter>
+    </ClCompile>
+    <ClCompile Include="src\common\ini_file.cpp">
+      <Filter>src\common</Filter>
+    </ClCompile>
+    <ClCompile Include="src\common\log.cpp">
+      <Filter>src\common</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\join_slots.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\pad_layout.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\pad_mapping.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\split_layout.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\view_window.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\game_version.cpp">
+      <Filter>src\game</Filter>
+    </ClCompile>
+    <ClCompile Include="src\hook\hook.cpp">
+      <Filter>src\hook</Filter>
+    </ClCompile>
+    <ClCompile Include="src\input\gamepads.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\collision_watch.cpp">
+      <Filter>src\mod</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\crash_log.cpp">
+      <Filter>src\mod</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\creature_watch.cpp">
+      <Filter>src\mod</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\dllmain.cpp">
+      <Filter>src\mod</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\game_log.cpp">
+      <Filter>src\mod</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\input.cpp">
+      <Filter>src\mod</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\boss.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\boss1.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\boss2.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\boss3.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\boss4.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\boss5.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\level1.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\level10.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\level11.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\level13.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\level14.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\level2.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\level4.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\level5.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\level7.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\levels\level8.cpp">
+      <Filter>src\mod\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\low_memory.cpp">
+      <Filter>src\mod</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\context.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\fade.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\frame.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\hud.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\lives.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\particles.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\pause.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\players.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\rain.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\script.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\sound.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\views.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\players\world.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod\splitscreen.cpp">
+      <Filter>src\mod</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\common\config.hpp">
+      <Filter>src\common</Filter>
+    </ClInclude>
+    <ClInclude Include="src\common\ini_file.hpp">
+      <Filter>src\common</Filter>
+    </ClInclude>
+    <ClInclude Include="src\common\log.hpp">
+      <Filter>src\common</Filter>
+    </ClInclude>
+    <ClInclude Include="src\common\version.hpp">
+      <Filter>src\common</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\join_slots.hpp">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\limits.hpp">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\pad_layout.hpp">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\pad_mapping.hpp">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\split_layout.hpp">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\view_window.hpp">
+      <Filter>src\core</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\addresses.hpp">
+      <Filter>src\game</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\addresses\camera.hpp">
+      <Filter>src\game\addresses</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\addresses\events.hpp">
+      <Filter>src\game\addresses</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\addresses\functions.hpp">
+      <Filter>src\game\addresses</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\addresses\general.hpp">
+      <Filter>src\game\addresses</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\addresses\input.hpp">
+      <Filter>src\game\addresses</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\addresses\level_state.hpp">
+      <Filter>src\game\addresses</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\addresses\pause.hpp">
+      <Filter>src\game\addresses</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\addresses\player.hpp">
+      <Filter>src\game\addresses</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\addresses\render.hpp">
+      <Filter>src\game\addresses</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\addresses\world.hpp">
+      <Filter>src\game\addresses</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\engine.hpp">
+      <Filter>src\game</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\game_version.hpp">
+      <Filter>src\game</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\boss1.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\boss2.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\boss3.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\boss4.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\boss5.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\level1.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\level10.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\level11.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\level13.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\level14.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\level2.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\level4.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\level5.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\level7.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game\levels\level8.hpp">
+      <Filter>src\game\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\hook\hook.hpp">
+      <Filter>src\hook</Filter>
+    </ClInclude>
+    <ClInclude Include="src\input\gamepads.hpp">
+      <Filter>src\input</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mod\collision_watch.hpp">
+      <Filter>src\mod</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mod\crash_log.hpp">
+      <Filter>src\mod</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mod\creature_watch.hpp">
+      <Filter>src\mod</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mod\game_log.hpp">
+      <Filter>src\mod</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mod\input.hpp">
+      <Filter>src\mod</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mod\levels\boss.hpp">
+      <Filter>src\mod\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mod\levels\levels.hpp">
+      <Filter>src\mod\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mod\low_memory.hpp">
+      <Filter>src\mod</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mod\players.hpp">
+      <Filter>src\mod</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mod\players\shared.hpp">
+      <Filter>src\mod\players</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mod\splitscreen.hpp">
+      <Filter>src\mod</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\mod\version.rc">
+      <Filter>src\mod</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="config\ToyStory2Splitscreen.ini" />
+  </ItemGroup>
+</Project>

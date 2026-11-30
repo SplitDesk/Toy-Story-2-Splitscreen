@@ -48,7 +48,10 @@ void* __cdecl particleAdd(int a, int b, int c, int d, int e, int f, int g1, int 
     }
     void* particle = g_particleAdd.original(a, b, c, d, e, f, g1, h, i, j, k, l);
     live = saved;
-    if (const int index = particleIndex(particle); index >= 0) g.particleOwner[index] = static_cast<uint8_t>(g.current);
+    if (const int index = particleIndex(particle); index >= 0) {
+        g.particleOwner[index] = static_cast<uint8_t>(g.current);
+        forgetVisorShot(index);
+    }
     if (g_watchParticles) watchSite(TS2_RETURN_ADDRESS(), j, a, b, c, particle);
     return particle;
 }

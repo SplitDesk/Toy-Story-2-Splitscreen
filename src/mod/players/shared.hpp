@@ -350,6 +350,20 @@ int playerObjectFlags(int slot, int object, int flags);
 // nobody lives.
 int nearestPlayer(const uint8_t* creature);
 bool installWorld();
+
+// The laser of a player aiming in first person, as the others see it
+// (visor.cpp).
+bool installVisor();
+// Forgets the shot in particle `index`, made again.
+void forgetVisorShot(int index);
+// Forgets every hand and shot (level start).
+void forgetVisor();
+// Counts the shots' ticks; once a frame.
+void visorFrame();
+// Moves the other players' glows and shots to their hands for the view being
+// drawn, and back after it.
+void moveVisorEffects();
+void restoreVisorEffects();
 // A player whose boss health bar was up within kBossFightTicks is in the
 // boss's fight (the mod's choice: the token comes about 0x78 ticks after the
 // boss's last bar).

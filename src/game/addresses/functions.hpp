@@ -131,6 +131,10 @@ inline constexpr Code CreatureHit = {0x00408A60, 5, {0x53, 0x8B, 0x5C, 0x24, 0x1
 inline constexpr Code ShowToken = {0x004A0DB0, 8, {0x83, 0xEC, 0x10, 0x56, 0x8B, 0x74, 0x24, 0x18}};
 inline constexpr int kBossToken = 4;
 inline constexpr uintptr_t BuildCreatureBones = 0x004CD880;  // void (void** drawList)
+// void (int* point, const void* object, int bone): turns `point`, an offset
+// from the object's bone, into a place in the world (PlayerPostUpdate's
+// hand, 0x401929..0x401953).
+inline constexpr uintptr_t ModelPoint     = 0x0043C1C0;
 // void (int node, int x, int y, int z): scale (4096 = 1, all 0 hides),
 // rotation and position of a named model node.
 inline constexpr Code NodeSetScale = {0x004CCB20, 6, {0x8B, 0x15, 0x10, 0x24, 0xB6, 0x00}};

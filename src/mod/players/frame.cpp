@@ -145,6 +145,7 @@ void __cdecl particlesUpdate() {
     if (TS2_RETURN_ADDRESS() == addr::kParticlesFromLevelFrame) {
         creaturewatch::frame(0);
         bossBarFrame();
+        visorFrame();
         const int players = input::players();
         if (players > 1) beginMovingRound();
         // The areas whose script sections have advanced this frame, for each

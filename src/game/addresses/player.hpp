@@ -123,6 +123,36 @@ struct Handle {
     uint32_t none;
 };
 inline constexpr uintptr_t kGlowParticle     = 0x00830E2C;
+// int x, y, z: where Buzz's laser starts, written by PlayerPostUpdate each
+// frame. In first person (kCameraMode not 0) it is the first-person arm's
+// point (0x5000, 0x1500, -0x3800) from node 0x2F, plus kPlayer with y less
+// 0x3000 (0x4018BC..0x401922); otherwise kHandOffset from bone kHandBone of
+// kPlayer (ModelPoint, 0x401929..0x401953). The glow is put there each frame
+// (0x4A2E11..0x4A2E38) and the laser's shots are made there (ParticleAdd,
+// kinds 0x47 and 0x48, kShotCallsAt).
+inline constexpr uintptr_t kHand             = 0x0050A0A0;
+inline constexpr int32_t   kHandOffset[]     = {-0x85, -0xD3, -6};
+inline constexpr int       kHandBone         = 0xF;
+// Where both ways of placing kHand join: mov esi, [0x52F378].
+inline constexpr Code      kHandPlaced       = {0x0040195B, 6, {0x8B, 0x35, 0x78, 0xF3, 0x52, 0x00}};
+// The laser's two shots, at a target (0x4A4A70) and straight on
+// (0x4A4B34): push eax / push ecx, then the call.
+inline constexpr Code      kShotCall[]       = {
+    {0x004A4A6F, 2, {0x50, 0xE8}},
+    {0x004A4B33, 2, {0x51, 0xE8}},
+};
+inline constexpr uintptr_t kShotCallsAt[]    = {0x004A4A70, 0x004A4B34};
+// PlayerPostUpdate picks Buzz's animation (int16 0x52F390). On the ground
+// and slower than 0x200 (0x52F374, 0x52F378), a direction held (kPadActions
+// & 0xF0, the test at 0x401243) gives the moving animation (0, 0x4014CC)
+// unless 0x53C664 is 0x1E; with none held, the standing ones (0x401259..).
+// In first person the directions turn Buzz and he does not move, so seen
+// from outside he stood in the moving animation (the user's test). kMoveTest
+// is the test's operand; kMoveTestBefore (mov eax, [0x52F378]) is on the
+// only path to it.
+inline constexpr uintptr_t kMoveTest         = 0x00401245;
+inline constexpr Code      kMoveTestBefore   = {0x0040122E, 5, {0xA1, 0x78, 0xF3, 0x52, 0x00}};
+inline constexpr uint8_t   kMoveDirections   = 0xF0;
 // The first-person aim markers, particles: the square (0x403BD3) and the
 // marker (0x4041F6). The game ends them with a life of 1 and no handle
 // (0x402104..0x402127), and the glow with a life and sprite of 0 and no handle

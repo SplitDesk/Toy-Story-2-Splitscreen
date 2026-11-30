@@ -159,6 +159,7 @@ if defined TS2_GAME_DIR if exist "$(OutDir)assets\" xcopy /E /I /Y /Q "$(OutDir)
     <ClCompile Include="src\mod\players\script.cpp" />
     <ClCompile Include="src\mod\players\sound.cpp" />
     <ClCompile Include="src\mod\players\views.cpp" />
+    <ClCompile Include="src\mod\players\visor.cpp" />
     <ClCompile Include="src\mod\players\world.cpp" />
     <ClCompile Include="src\mod\splitscreen.cpp" />
   </ItemGroup>

@@ -152,6 +152,9 @@
     <ClCompile Include="src\mod\players\views.cpp">
       <Filter>src\mod\players</Filter>
     </ClCompile>
+    <ClCompile Include="src\mod\players\visor.cpp">
+      <Filter>src\mod\players</Filter>
+    </ClCompile>
     <ClCompile Include="src\mod\players\world.cpp">
       <Filter>src\mod\players</Filter>
     </ClCompile>

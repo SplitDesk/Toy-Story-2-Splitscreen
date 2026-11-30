@@ -80,6 +80,7 @@ int pickups(uint8_t*& flags) {
 }  // namespace
 
 void viewDrawn() {
+    restoreVisorEffects();
     for (size_t n = 0; n < g_hiddenAimCount; ++n) *g_hiddenAim[n].first = g_hiddenAim[n].second;
     g_hiddenAimCount = 0;
     std::memcpy(g.rooms[g.current].data(), reinterpret_cast<const void*>(addr::kRoomVisible), addr::kRoomCount);
@@ -123,6 +124,7 @@ bool makeCurrent(int slot) {
     switchTo(target >= 0 ? target : slot);
     if (slot == 0 && g.current != 0) g_lastViewPads = Pads::read();
     hideOthersAim();
+    moveVisorEffects();
     showRain(g.current);
     // The background picture scrolls by the turn since the camera of the view
     // drawn before: with three views or more those turns, each wrapped to half

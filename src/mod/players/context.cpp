@@ -251,6 +251,7 @@ void dropContexts() {
     g.moving = {};
     g.lastHitter = -1;
     forgetBossBars();
+    forgetVisor();
     g.talker = {};
     g.eventOwner = {};
     g.menuOpen = {};

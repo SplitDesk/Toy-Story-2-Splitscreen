@@ -12,7 +12,7 @@ bool install(const Config& cfg) {
     g.coopMissions = cfg.coopMissions;
     return installParticles(cfg.watchParticles) && installContext() && installWorld() && installScript(cfg.watchVars) &&
            levels::install() && installHud() && installPause() && installLives(cfg.watchHurt) && installSound() &&
-           installFade() && installViews() && installRain() && installFrame(cfg.watchSurface);
+           installFade() && installViews() && installVisor() && installRain() && installFrame(cfg.watchSurface);
 }
 
 }  // namespace ts2::players

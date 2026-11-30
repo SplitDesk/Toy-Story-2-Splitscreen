@@ -20,8 +20,8 @@ int axisFromStick(float value) {
 PadState padStateFromButtons(uint32_t buttons) {
     PadState state;
     state.buttons = static_cast<uint16_t>(buttons);
-    state.stickX = axisFromButtons(buttons, gamebits::kRight, gamebits::kLeft);
-    state.stickY = axisFromButtons(buttons, gamebits::kUp, gamebits::kDown);
+    state.stickX = axisFromButtons(buttons, gameinput::kRight, gameinput::kLeft);
+    state.stickY = axisFromButtons(buttons, gameinput::kUp, gameinput::kDown);
     return state;
 }
 
@@ -30,11 +30,11 @@ PadState padStateFrom(uint32_t buttons, float stickX, float stickY) {
     const int x = axisFromStick(stickX), y = axisFromStick(-stickY);
     if (x > kStickThreshold || x < -kStickThreshold) {
         state.stickX = x;
-        state.buttons |= static_cast<uint16_t>(x > 0 ? gamebits::kRight : gamebits::kLeft);
+        state.buttons |= static_cast<uint16_t>(x > 0 ? gameinput::kRight : gameinput::kLeft);
     }
     if (y > kStickThreshold || y < -kStickThreshold) {
         state.stickY = y;
-        state.buttons |= static_cast<uint16_t>(y > 0 ? gamebits::kUp : gamebits::kDown);
+        state.buttons |= static_cast<uint16_t>(y > 0 ? gameinput::kUp : gameinput::kDown);
     }
     return state;
 }

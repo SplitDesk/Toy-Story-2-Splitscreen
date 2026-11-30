@@ -260,14 +260,15 @@ int sine(int angle) {
 }
 
 // Returns the game camera turned around Buzz by a view's angle, which the
-// view's player changes with L2 and R2 at the speed of the game's own camera.
+// view's player changes with CameraLeft and CameraRight at the speed of the
+// game's own camera.
 // Buzz faces (sin yaw, cos yaw) in x and z, and the camera's yaw is measured
 // the same way (CameraReset, 0x403491) [inferred for the camera].
 Camera orbitCamera(int view, int ticks) {
     const uint16_t held = input::buttons(view);
     int& angle = g.orbit[view];
-    if (held & gamebits::kL2) angle += addr::kCameraTurnPerTick * ticks;
-    if (held & gamebits::kR2) angle -= addr::kCameraTurnPerTick * ticks;
+    if (hasInput(held, gameinput::kCameraLeft)) angle += addr::kCameraTurnPerTick * ticks;
+    if (hasInput(held, gameinput::kCameraRight)) angle -= addr::kCameraTurnPerTick * ticks;
     angle &= addr::kAngleTurn - 1;
 
     Camera camera = mem<Camera>(addr::kCamera);

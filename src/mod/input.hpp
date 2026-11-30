@@ -3,10 +3,10 @@
 // and the keyboard is one device, read into the game's controller state.
 //
 // While the title screen shows nobody has joined and every device reaches the
-// game; the device whose Cross (jump) skips the title screen joins as player
-// 1. After that a press of Cross or Start on a device nobody uses joins the
+// game; the device whose Jump skips the title screen joins as player
+// 1. After that a press of Jump or Menu on a device nobody uses joins the
 // next player. A player whose pad is disconnected keeps his slot until a pad
-// is connected or an unused device presses Cross or Start, which takes it
+// is connected or an unused device presses Jump or Menu, which takes it
 // over. Leaving the main menu for the title screen empties the slots.
 //
 // Player 1's state is what the game reads. The keyboard's state is the one
@@ -29,7 +29,7 @@ int players();
 // nothing held when the slot is empty.
 PadState state(int slot);
 
-// Returns the buttons (gamebits) held by the player in `slot`.
+// Returns the buttons (gameinput) held by the player in `slot`.
 uint16_t buttons(int slot);
 
 // Removes the player in `slot`; the players after him move up one slot.

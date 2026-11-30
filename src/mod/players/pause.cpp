@@ -86,7 +86,7 @@ bool otherPauseMenu(int slot) {
     PauseMenuState& menu = g.menus[slot];
     if (!g.menuOpen[slot]) {
         const uint16_t pressed = mem<uint16_t>(addr::kPadNow) & ~mem<uint16_t>(addr::kPadPrev);
-        if (!(pressed & gamebits::kStart)) return false;
+        if (!hasInput(pressed, gameinput::kMenu)) return false;
         g.menuOpen[slot] = true;
         menu = {addr::kPauseExitGamePage, 0, 0};
         mem<int16_t>(addr::kMenuPulse) = 0;

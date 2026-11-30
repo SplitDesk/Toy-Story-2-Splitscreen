@@ -40,6 +40,8 @@
 
 | Address | Name | Description |
 |---|---|---|
+| 0x500E58 | — | The control configuration screen's rows (0x49C4B4): {int bit, name} for up 0x10, down 0x40, left 0x80, right 0x20, jump 0x4000, fire 0x8000, spin 0x2000, camera left 0x100, camera right 0x200, visor toggle 0x400, target lock 0x800, menu 0x8, cancel 0x1000 (`gameinput`). 0x0001 is not listed; the default keys (0x414F4A..0x415032, through 0x415180) give it X, as cancel. |
+| 0x49EBA0 | `MapPadActions` | () `kPadActions` = `kPadNow` & 0xFFF, plus 0x8000, 0x4000 and 0x2000 for the buttons the layout chosen by 0x52F0CC & 0x3F gives them (table 0x503860, 3 words a layout; layout 0 keeps them; 0x52F0CC is 0xC0 at start, 0x49D973). |
 | 0x49DFE0 | `LevelFrame` | () the level loop's frame while `kPaused` is clear (0x49DC74). It maps `kPadNow` into `kPadActions` (0x49E103) and keeps the last three frames' actions (0x49E0CF); its render reads the next controls (*ReadPad*). |
 | 0x49E330 | `PauseFrame` | () the level loop's frame while `kPaused` is set (0x49DC7B): the pause camera, `HudBuild` (0x49E5EB), RenderFrame (0x49E5F7) and `PauseMenu` (0x49E5FF). |
 | 0x49F4B0 | `PauseMenu` | () the pause menu's controls from `kPadNow` and `kPadPrev`. Closing (Start 0x49FA2C, continue 0x49F5F4) clears `kPaused`, restarts the music (0x47D880) and puts `kPauseCamera` back into `kCamera` (0x49FA83); exit level sets `kExitState` 5 (0x49F929). |
@@ -190,7 +192,7 @@
 
 ## Input
 
-| Bit | Name (`gamebits`) | Source |
+| Bit | Name (`gameinput`) | Source |
 |---|---|---|
 | 0x0010, 0x0020, 0x0040, 0x0080 | up, right, down, left | `PollInput`'s stick code (0x414DAF..0x414DE2). |
 | 0x0008 | Start | A new press pauses (0x49E273..0x49E2C7). |

@@ -79,7 +79,7 @@ void __cdecl hudBuild() {
         g_keepPlayingOnly = slot != 0 && mem<int32_t>(addr::kEventState) == addr::kEventMenuState;
         if (g_keepPlayingOnly) {
             mem<int32_t>(addr::kEventChoice) = 0;
-            mem<uint16_t>(addr::kPadNow) = buttons & ~gamebits::kDown;
+            mem<uint16_t>(addr::kPadNow) = buttons & ~gameinput::kDown;
         }
         // An active event shows on its owner's HUD only.
         const auto events = ownedEvents();

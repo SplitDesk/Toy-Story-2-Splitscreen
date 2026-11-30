@@ -12,7 +12,7 @@
 // A view whose player has a Buzz (mod/players.hpp) is drawn with that
 // player's state in the game's variables, so it follows him with the game's
 // own camera. A view without one (Split.MinViews) shows player 1's camera
-// turned around Buzz by an angle changed with L2 and R2.
+// turned around Buzz by an angle changed with CameraLeft and CameraRight.
 
 #include "common/config.hpp"
 

@@ -5,9 +5,9 @@ the mod uses, with what each does in the game, are in `ADDRESS.md`.
 
 ## Settings
 
-`ToyStory2Splitscreen.ini`, next to the `.asi`. The default ini has only
-`LogLevel` and `Mode`; any other key can be added, and a missing key takes
-its default.
+`ToyStory2Splitscreen.ini`, next to the `.asi`. The default ini has
+`LogLevel`, `Mode` and `[Input]`; any other key can be added, and a missing
+key takes its default.
 
 | Key | Values | |
 |---|---|---|
@@ -22,7 +22,7 @@ its default.
 | `[Debug] WatchVars` | addresses | Comma-separated hex addresses of 4-byte game variables, e.g. `0x52F7D8,0x52F7C0`; logs each change, seen before or after each run of the level script, with the run and its player. |
 | `[Debug] WatchHurt` | `0`, `1` | Logs each time the game hurts a player (`PlayerHurt`): the place in the game's code that called it, the player it ran as and his health. |
 | `[Debug] JoinOnPlayer1` | `0`, `1` | `0` when missing. `1`: a player who joins appears where player 1 is (for testing). `0`: at the level's start point. |
-| `[Input] Up` ... `Select` | SDL gamepad input names | One line per button: `Up`, `Down`, `Left`, `Right`, `Cross`, `Square`, `Circle`, `Triangle`, `L1`, `R1`, `L2`, `R2`, `Start`, `Select`, e.g. `Cross=south`. |
+| `[Input] Up` ... `Select` | SDL gamepad input names | One line per game control, named as in the game's control configuration: `Up`, `Down`, `Left`, `Right`, `Jump`, `Fire`, `Spin`, `CameraLeft`, `CameraRight`, `VisorToggle`, `TargetLock`, `Menu`, `Cancel`, and `Select`, e.g. `Jump=south`. |
 
 The keyboard uses the keys set in the game's own options.
 

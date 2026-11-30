@@ -1,7 +1,7 @@
 #pragma once
 // The gamepad layout: which gamepad inputs press each of the game's buttons.
 // One layout serves every pad. It is kept in ToyStory2Splitscreen.ini under
-// [Input], one line per action with one or more inputs, e.g. "Cross=south" or
+// [Input], one line per action with one or more inputs, e.g. "Jump=south" or
 // "Up=dpup,-lefty", or "none" for an action no pad presses.
 
 #include <array>
@@ -40,9 +40,10 @@ const char* padInputName(int input);
 // Returns the input with ini name `name`, or -1.
 int padInputFromName(std::string_view name);
 
-// The game's buttons, named as on the PlayStation pad the game was made for.
+// The game's buttons, named and ordered as in its control configuration
+// (gameinput), then Select, which it does not list.
 enum class PadAction {
-    Up, Down, Left, Right, Cross, Square, Circle, Triangle, L1, R1, L2, R2, Start, Select,
+    Up, Down, Left, Right, Jump, Fire, Spin, CameraLeft, CameraRight, VisorToggle, TargetLock, Menu, Cancel, Select,
     Count
 };
 inline constexpr int kPadActions = static_cast<int>(PadAction::Count);

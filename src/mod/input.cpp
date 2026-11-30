@@ -32,9 +32,9 @@ struct State {
     JoinSlots slots;
     bool sdlTried = false, sdlReady = false;
     // Each device's buttons at the last poll, and the device that pressed
-    // Cross last while nobody had joined.
+    // Jump last while nobody had joined.
     std::array<uint16_t, kDevices> held{};
-    int lastCross = JoinSlots::kNoDevice;
+    int lastJump = JoinSlots::kNoDevice;
     // Whether each pad number was connected at the last poll.
     std::array<bool, kMaxPads> connected{};
     std::array<PadState, kMaxPlayers> slotStates{};
@@ -90,7 +90,7 @@ PadState readPad(int pad) {
 PadState readKeyboard() {
     PadState state;
     state.buttons = mem<uint16_t>(addr::kPolledButtons);
-    if (state.buttons & gamebits::kDirections) {
+    if (hasInput(state.buttons, gameinput::kDirections)) {
         state.stickX = mem<int32_t>(addr::kStickX);
         state.stickY = mem<int32_t>(addr::kStickY);
     }
@@ -108,7 +108,7 @@ void writeGameState(const PadState& state, bool analogue) {
 // Replaces the game's input poll: reads every device, lets new players join
 // and hands the game player 1's state, or every device's while nobody has
 // joined. A player whose pad is disconnected keeps his slot, with nothing
-// held; the next pad connected, or a press of Cross or Start on a device
+// held; the next pad connected, or a press of Jump or Menu on a device
 // nobody uses, takes it over.
 void __cdecl pollInput() {
     mem<int32_t>(addr::kJoystickActive) = 0;
@@ -133,14 +133,14 @@ void __cdecl pollInput() {
         for (int pad = 0; pad < kMaxPads; ++pad)
             if (connected[pad] && !before[pad] && g.slots.slotOf(pad) < 0) takeOver(pad);
 
-    constexpr uint16_t kJoinButtons = gamebits::kCross | gamebits::kStart;
+    constexpr uint16_t kJoinButtons = gameinput::kJump | gameinput::kMenu;
     const bool nobody = g.slots.players() == 0;
     for (int device = 0; device < kDevices; ++device) {
         const uint16_t pressed = now[device].buttons & ~g.held[device];
         g.held[device] = now[device].buttons;
         if (nobody) {
-            if (pressed & gamebits::kCross) g.lastCross = device;
-        } else if ((pressed & kJoinButtons) && g.slots.slotOf(device) < 0) {
+            if (hasInput(pressed, gameinput::kJump)) g.lastJump = device;
+        } else if (hasInput(pressed, kJoinButtons) && g.slots.slotOf(device) < 0) {
             join(device);
         }
     }
@@ -165,11 +165,11 @@ void __cdecl pollInput() {
 // player 1. A return of 1 goes back to the title screen.
 int __cdecl mainMenu() {
     constexpr int kBackToTitle = 1;
-    if (g.slots.players() == 0) join(g.lastCross != JoinSlots::kNoDevice ? g.lastCross : kKeyboard);
+    if (g.slots.players() == 0) join(g.lastJump != JoinSlots::kNoDevice ? g.lastJump : kKeyboard);
     const int result = g_mainMenu.original();
     if (result == kBackToTitle) {
         g.slots.reset(kMaxPlayers);
-        g.lastCross = JoinSlots::kNoDevice;
+        g.lastJump = JoinSlots::kNoDevice;
         TS2_LOG_INFO("title screen: all players left");
     }
     return result;

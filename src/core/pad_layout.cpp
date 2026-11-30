@@ -22,11 +22,20 @@ struct ActionInfo {
 };
 
 constexpr ActionInfo kActions[kPadActions] = {
-    {"Up", gamebits::kUp},         {"Down", gamebits::kDown},         {"Left", gamebits::kLeft},
-    {"Right", gamebits::kRight},   {"Cross", gamebits::kCross},       {"Square", gamebits::kSquare},
-    {"Circle", gamebits::kCircle}, {"Triangle", gamebits::kTriangle}, {"L1", gamebits::kL1},
-    {"R1", gamebits::kR1},         {"L2", gamebits::kL2},             {"R2", gamebits::kR2},
-    {"Start", gamebits::kStart},   {"Select", gamebits::kSelect},
+    {"Up", gameinput::kUp},
+    {"Down", gameinput::kDown},
+    {"Left", gameinput::kLeft},
+    {"Right", gameinput::kRight},
+    {"Jump", gameinput::kJump},
+    {"Fire", gameinput::kFire},
+    {"Spin", gameinput::kSpin},
+    {"CameraLeft", gameinput::kCameraLeft},
+    {"CameraRight", gameinput::kCameraRight},
+    {"VisorToggle", gameinput::kVisorToggle},
+    {"TargetLock", gameinput::kTargetLock},
+    {"Menu", gameinput::kMenu},
+    {"Cancel", gameinput::kCancel},
+    {"Select", gameinput::kSelect},
 };
 
 bool equalsNoCase(std::string_view a, std::string_view b) {
@@ -95,15 +104,15 @@ PadLayout PadLayout::defaults() {
     l[PadAction::Down] = binding({DpadDown, LeftYPos});
     l[PadAction::Left] = binding({DpadLeft, LeftXNeg});
     l[PadAction::Right] = binding({DpadRight, LeftXPos});
-    l[PadAction::Cross] = binding({South});
-    l[PadAction::Square] = binding({West});
-    l[PadAction::Circle] = binding({East});
-    l[PadAction::Triangle] = binding({North});
-    l[PadAction::L1] = binding({LeftShoulder});
-    l[PadAction::R1] = binding({RightShoulder});
-    l[PadAction::L2] = binding({LeftTrigger, RightXNeg});
-    l[PadAction::R2] = binding({RightTrigger, RightXPos});
-    l[PadAction::Start] = binding({Start});
+    l[PadAction::Jump] = binding({South});
+    l[PadAction::Fire] = binding({West});
+    l[PadAction::Spin] = binding({East});
+    l[PadAction::CameraLeft] = binding({LeftTrigger, RightXNeg});
+    l[PadAction::CameraRight] = binding({RightTrigger, RightXPos});
+    l[PadAction::VisorToggle] = binding({LeftShoulder});
+    l[PadAction::TargetLock] = binding({RightShoulder});
+    l[PadAction::Menu] = binding({Start});
+    l[PadAction::Cancel] = binding({North});
     l[PadAction::Select] = binding({Back});
     return l;
 }

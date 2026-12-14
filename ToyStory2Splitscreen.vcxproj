@@ -71,10 +71,8 @@
     </ResourceCompile>
     <PostBuildEvent>
       <Command>copy /Y "$(ProjectDir)lib\SDL3\lib\x86\SDL3.dll" "$(OutDir)" &gt;nul
-if exist "$(ProjectDir)assets\" xcopy /E /I /Y /Q "$(ProjectDir)assets" "$(OutDir)assets\" &gt;nul
-if defined TS2_GAME_DIR copy /Y "$(TargetPath)" "%TS2_GAME_DIR%\" &amp;&amp; copy /Y "$(OutDir)SDL3.dll" "%TS2_GAME_DIR%\"
-if defined TS2_GAME_DIR if exist "$(OutDir)assets\" xcopy /E /I /Y /Q "$(OutDir)assets" "%TS2_GAME_DIR%\assets\" &gt;nul</Command>
-      <Message>Copying SDL3.dll and assets next to the mod (and all of them to %TS2_GAME_DIR% when it is set)</Message>
+if exist "$(ProjectDir)assets\" xcopy /E /I /Y /Q "$(ProjectDir)assets" "$(OutDir)assets\" &gt;nul</Command>
+      <Message>Copying SDL3.dll and assets next to the mod</Message>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -106,10 +104,8 @@ if defined TS2_GAME_DIR if exist "$(OutDir)assets\" xcopy /E /I /Y /Q "$(OutDir)
     </ResourceCompile>
     <PostBuildEvent>
       <Command>copy /Y "$(ProjectDir)lib\SDL3\lib\x86\SDL3.dll" "$(OutDir)" &gt;nul
-if exist "$(ProjectDir)assets\" xcopy /E /I /Y /Q "$(ProjectDir)assets" "$(OutDir)assets\" &gt;nul
-if defined TS2_GAME_DIR copy /Y "$(TargetPath)" "%TS2_GAME_DIR%\" &amp;&amp; copy /Y "$(OutDir)SDL3.dll" "%TS2_GAME_DIR%\"
-if defined TS2_GAME_DIR if exist "$(OutDir)assets\" xcopy /E /I /Y /Q "$(OutDir)assets" "%TS2_GAME_DIR%\assets\" &gt;nul</Command>
-      <Message>Copying SDL3.dll and assets next to the mod (and all of them to %TS2_GAME_DIR% when it is set)</Message>
+if exist "$(ProjectDir)assets\" xcopy /E /I /Y /Q "$(ProjectDir)assets" "$(OutDir)assets\" &gt;nul</Command>
+      <Message>Copying SDL3.dll and assets next to the mod</Message>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>

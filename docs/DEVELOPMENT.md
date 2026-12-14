@@ -51,8 +51,7 @@ Files are named by the order the levels are played; the game's own number
 
 Visual Studio 2022 (v143), Win32. `python tools/gen_project.py` rewrites the
 project files after a source file is added or removed. The post-build step
-copies `SDL3.dll` next to the mod and, when `%TS2_GAME_DIR%` is set, the mod
-and `SDL3.dll` to that folder.
+copies `SDL3.dll` and the assets next to the mod.
 
 The version is set in `src/common/version.hpp` (the numbers and the same as
 text); `src/mod/version.rc` writes it into the `.asi`'s file properties.

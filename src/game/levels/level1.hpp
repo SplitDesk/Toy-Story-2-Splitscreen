@@ -28,6 +28,33 @@ inline constexpr OwnedEvent kOwnedEvents[] = {
     {0x1D, 0x0052F2F8, 1, 2, 2, {0x0041858A, 5, {0xA1, 0xA0, 0xDE, 0x54, 0x00}}},
 };
 
+// The spring on object 3 in area 4: every run whose player is on the ground
+// (0x52F38E not 0) and object 3 has kObjectStoodOn without kObjectTouched
+// (ObjectFlags at kStandTestCallAt, then 0x4885A0 at 0x417D8A for the top
+// face) throws the player in kPlayer up (0x434090 at 0x417DC5, 0x417D71..
+// 0x417DD9).
+inline constexpr Code      kStandTestCall    = {0x00417D7A, 2, {0x57, 0xE8}};  // push edi (3); call ObjectFlags
+inline constexpr uintptr_t kStandTestCallAt  = 0x00417D7B;
+
+// The spring on kPlayerSurface 8 in area 3 (0x418282..0x41836F, entered at
+// kSpringStart, left at kSpringEnd, where every path meets): with 0x52F38E
+// and kPlayerWord64C not 0 and the count kSpringCount 0, the player in
+// kPlayer on it starts the count at 2 (0x418282..0x4182AE); while above 0
+// it grows by kFrameTicks (read at kSpringTicksReads) and as it passes
+// kSpringThrowCount (6) the player in kPlayer is thrown up (0x434090 at
+// 0x418309); past 0x20 it goes to -0x20 and back up to 0 by kFrameTicks.
+inline constexpr Code      kSpringStart      = {0x00418282, 7, {0x66, 0x39, 0x2D, 0x8E, 0xF3, 0x52, 0x00}};  // cmp [0x52F38E], bp
+inline constexpr Code      kSpringEnd        = {0x0041836F, 6, {0x55, 0x68, 0xE0, 0x06, 0x00, 0x00}};        // push ebp; push 0x6E0
+// Inside the throw block: `push 2; push -0x1280` (0x4182FC, reached only by
+// falling through from 0x4182F2).
+inline constexpr Code      kSpringThrow      = {0x004182FC, 7, {0x6A, 0x02, 0x68, 0x80, 0xED, 0xFF, 0xFF}};
+inline constexpr uintptr_t kSpringCount      = 0x0052F4FC;
+inline constexpr int32_t   kSpringArea       = 3;
+inline constexpr int32_t   kSpringThrowCount = 6;
+inline constexpr int32_t   kSpringSurface    = 8;
+// The operands of mov ecx, [kFrameTicks] and add eax, [kFrameTicks].
+inline constexpr uintptr_t kSpringTicksReads[] = {0x004182C5, 0x0041835C};
+
 // The tin robot, the level's boss (creature callback kRobotUpdate, set at
 // 0x406E12). Its update tests whether kPlayer is in its zone, a rectangle
 // about its home (+0x50 x, +0x58 z) turned by its definition's int16 at

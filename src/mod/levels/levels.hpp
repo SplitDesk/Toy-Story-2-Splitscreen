@@ -29,6 +29,7 @@ namespace ts2::levels {
 using game::addr::AreaSection;
 using game::addr::OwnedEvent;
 
+bool installLevel1();
 bool level1InZone(const uint8_t* creature, int slot);
 bool installLevel2();
 bool level2InZone(const uint8_t* creature, int slot);
@@ -74,7 +75,7 @@ struct Level {
 // In the order the levels are played (kLevelOrder): boss 1 is the game's
 // level 6, boss 2 its level 3, boss 3 its level 9, boss 4 its level 12, boss 5 its level 15.
 inline constexpr Level kLevels[] = {
-    {1, game::addr::level1::kAreaSections, game::addr::level1::kOwnedEvents, nullptr, {}, nullptr, level1InZone},
+    {1, game::addr::level1::kAreaSections, game::addr::level1::kOwnedEvents, installLevel1, {}, nullptr, level1InZone},
     {2, {}, game::addr::level2::kOwnedEvents, installLevel2, {}, nullptr, level2InZone},
     {6, {}, {}, installBoss1},
     {4, {}, game::addr::level4::kOwnedEvents, installLevel4, game::addr::level4::kPlayerVars, nullptr, level4InZone},

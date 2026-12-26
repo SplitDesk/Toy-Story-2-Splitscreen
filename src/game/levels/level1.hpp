@@ -66,9 +66,25 @@ inline constexpr uintptr_t kSpringTicksReads[] = {0x004182C5, 0x0041835C};
 // with sin and cos from kSinTable >> 2 (a bit of its update's argument, +6
 // bit 0, also counts as in; 0x416C42). Out of the zone in its chase (state 2)
 // it goes back to its program [0x4E02D8] + 0x14 (0x416E91..0x416EA6); in it
-// with phase 0x52F578 at 0 it starts its talk (0x416E2E..0x416E65), and it
-// shows its token in state 7 (0x416CFB..0x416D22).
+// (with state != 7 and unsigned kPlayer.y > kRobotCameraMinY):
+// - in phase 0 (kRobotPhase) it starts its talk (StartTalk at kBossTalkCallAt,
+//   0x416E2E..0x416E65) and sets phase 1; area 5's script transitions phase 1
+//   to 2 once kTalkTimer reads 0 (0x4183C4..0x4183DF, operand kBossTalkTimerRead);
+// - in phase 2 it writes its position to kRobotCameraFocus (0x50A118..0x50A120,
+//   in kPlayerState, 0x416E71..0x416E89) so CameraUpdate turns kPlayer's
+//   camera toward it;
+// - and it shows its token in state 7 (0x416CFB..0x416D22).
 inline constexpr uintptr_t kRobotUpdate      = 0x00416AB0;
+inline constexpr uintptr_t kRobotPhase       = 0x0052F578;
+inline constexpr uintptr_t kRobotCameraFocus = 0x0050A118;  // int32 x, y, z in kPlayerState
+inline constexpr uint32_t  kRobotCameraMinY  = 0xFFFCDEC6u;
+// After the in-zone / out-of-zone branches join (esi = creature):
+// movsx eax, word ptr [esi + 0x7e]; sub eax, 9
+inline constexpr Code      kRobotAfterZone   = {0x00416EAC, 7, {0x0F, 0xBF, 0x46, 0x7E, 0x83, 0xE8, 0x09}};
+inline constexpr Code      kBossTalkCall     = {0x00416E5B, 3, {0x6A, 0x08, 0xE8}};  // push 8; call StartTalk
+inline constexpr uintptr_t kBossTalkCallAt   = 0x00416E5D;
+inline constexpr Code      kBossStart        = {0x004183C4, 5, {0xA1, 0x78, 0xF5, 0x52, 0x00}};  // mov eax, [kRobotPhase]
+inline constexpr uintptr_t kBossTalkTimerRead = 0x004183D3;
 inline constexpr uint32_t  kHomeX            = 0x50;
 inline constexpr uint32_t  kHomeZ            = 0x58;
 inline constexpr uint32_t  kZoneHalfX        = 0x14;  // in the definition

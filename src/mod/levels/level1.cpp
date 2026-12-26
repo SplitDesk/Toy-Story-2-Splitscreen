@@ -5,6 +5,7 @@
 
 #include <array>
 #include <cstdint>
+#include <cstring>
 
 #include "game/addresses/camera.hpp"
 #include "game/levels/level1.hpp"
@@ -104,6 +105,26 @@ uint32_t fromHome(int32_t at, uint32_t home) {
     return static_cast<uint32_t>(static_cast<int32_t>(static_cast<uint32_t>(at) - home) >> 5);
 }
 
+// The boss's fight waits for the end of its talk.
+constexpr boss::TalkWait kBossTalk = {level1::kBossTalkCall, level1::kBossTalkCallAt, level1::kBossStart,
+                                      level1::kBossTalkTimerRead};
+
+// The tin robot's update runs as its target player only, so only that player
+// gets kRobotCameraFocus set during phase 2. Give it to every other living
+// player who is also in the boss's zone (with the same y check as 0x416E20).
+void __cdecl robotCamera(hook::Registers* registers) {
+    if (!players::anyOthers() || mem<int32_t>(level1::kRobotPhase) != 2) return;
+    const auto* creature = reinterpret_cast<const uint8_t*>(registers->esi);
+    if (*reinterpret_cast<const int16_t*>(creature + addr::kCreatureState) == 7) return;
+    const auto* pos = reinterpret_cast<const int32_t*>(creature);
+    for (int slot = 0; slot < kMaxPlayers; ++slot) {
+        if (slot == g.current || !players::alive(slot)) continue;
+        const Player& p = players::varOf<Player>(slot, addr::kPlayer);
+        if (static_cast<uint32_t>(p.y) <= level1::kRobotCameraMinY || !level1InZone(creature, slot)) continue;
+        std::memcpy(&players::varOf<uint8_t>(slot, level1::kRobotCameraFocus), pos, 12);
+    }
+}
+
 }  // namespace
 
 bool installLevel1() {
@@ -122,7 +143,9 @@ bool installLevel1() {
     g_objectFlags = reinterpret_cast<ObjectFlagsFn>(previous);
     return hook::installInline(level1::kSpringStart, &springStart, "Level1SpringStart") &&
            hook::installInline(level1::kSpringThrow, &springThrow, "Level1SpringThrow") &&
-           hook::installInline(level1::kSpringEnd, &springEnd, "Level1SpringEnd") && hook::apply(patches);
+           hook::installInline(level1::kSpringEnd, &springEnd, "Level1SpringEnd") && hook::apply(patches) &&
+           hook::installInline(level1::kRobotAfterZone, &robotCamera, "Level1RobotCamera") &&
+           boss::installTalkWait(kBossTalk, "level 1 boss talk");
 }
 
 // The robot's zone test (0x416C55..0x416CF3) for player `slot`, in the game's

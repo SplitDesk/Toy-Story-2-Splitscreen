@@ -6,10 +6,10 @@
 #define TS2_COMMON_VERSION_HPP
 
 #define TS2_VERSION_MAJOR 1
-#define TS2_VERSION_MINOR 2
+#define TS2_VERSION_MINOR 3
 #define TS2_VERSION_PATCH 0
 // The same version as text; the resource compiler joins no strings.
-#define TS2_VERSION_TEXT "1.2.0"
+#define TS2_VERSION_TEXT "1.3.0"
 
 #ifndef RC_INVOKED
 
